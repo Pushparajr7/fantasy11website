@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fantasy11 Pro - Play Fantasy Cricket</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#11182d;
+      --card:#151f38;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --accent:#22c55e;
+      --accent2:#16a34a;
+      --red:#ef4444;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:"Inter",sans-serif;
+      background:linear-gradient(180deg,var(--bg),var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:min(1120px,92%);
+      margin:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(11,16,32,.88);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      font-size:1.1rem;
+    }
+
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#4ade80);
+      display:grid;
+      place-items:center;
+      font-size:1.4rem;
+      box-shadow:0 10px 30px rgba(34,197,94,.35);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:24px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:500;
+      transition:.25s;
+    }
+
+    .nav-links a:hover{
+      color:white;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 24px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      transition:.25s ease;
+      cursor:pointer;
+      border:none;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:white;
+      box-shadow:0 12px 30px rgba(34,197,94,.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 40px rgba(34,197,94,.45);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.08);
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .hero{
+      position:relative;
+      padding:88px 0 72px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:56px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(34,197,94,.12);
+      color:#bbf7d0;
+      border:1px solid rgba(34,197,94,.2);
+      font-size:.9rem;
+      font-weight:600;
+      margin-bottom:22px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.5rem,6vw,4.6rem);
+      line-height:1.05;
+      letter-spacing:-.03em;
+      margin-bottom:22px;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.8;
+      margin-bottom:32px;
+      max-width:640px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:28px;
+    }
+
+    .hero-stats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:16px 18px;
+      min-width:140px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.35rem;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .phone{
+      position:relative;
+      width:min(380px,100%);
+      margin-inline:auto;
+      background:#060b17;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:34px;
+      padding:18px;
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .phone-notch{
+      width:46%;
+      height:22px;
+      border-radius:0 0 18px 18px;
+      background:#0f172a;
+      margin:0 auto 14px;
+    }
+
+    .phone-screen{
+      border-radius:26px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#102042,#0f172a);
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .screen-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 18px 10px;
+      font-weight:700;
+    }
+
+    .match-card{
+      margin:0 18px 18px;
+      background:linear-gradient(135deg,#1d4ed8,#2563eb);
+      border-radius:22px;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .match-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -30px -30px auto;
+      width:140px;
+      height:140px;
+      background:rgba(255,255,255,.08);
+      border-radius:50%;
+    }
+
+    .live{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,.16);
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#facc15;
+      box-shadow:0 0 0 6px rgba(250,204,21,.18);
+    }
+
+    .teams{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .team{
+      text-align:center;
+      width:40%;
+    }
+
+    .team-badge{
+      width:56px;
+      height:56px;
+      margin:0 auto 10px;
+      border-radius:18px;
+      background:rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      font-size:1.4rem;
+      font-weight:800;
+    }
+
+    .vs{
+      font-size:.95rem;
+      font-weight:800;
+      color:#dbeafe;
+    }
+
+    .prize{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,.12);
+      border-radius:16px;
+      padding:12px 14px;
+      font-size:.92rem;
+    }
+
+    .phone-footer{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      padding:0 18px 18px;
+    }
+
+    .mini-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:14px 10px;
+      text-align:center;
+      font-size:.82rem;
+      color:#dbeafe;
+    }
+
+    .mini-card strong{
+      display:block;
+      font-size:1rem;
+      color:white;
+      margin-bottom:4px;
+    }
+
+    section{
+      padding:84px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:16px;
+      font-size:clamp(2rem,4vw,3rem);
+      letter-spacing:-.03em;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:var(--muted);
+      max-width:720px;
+      margin:0 auto 52px;
+      line-height:1.7;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:22px;
+    }
+
+    .feature{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:26px;
+      transition:.25s ease;
+    }
+
+    .feature:hover{
+      transform:translateY(-4px);
+      border-color:rgba(34,197,94,.35);
+    }
+
+    .feature-icon{
+      width:56px;
+      height:56px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:rgba(34,197,94,.12);
+      color:#bbf7d0;
+      font-size:1.5rem;
+      margin-bottom:18px;
+    }
+
+    .feature h3{
+      margin-bottom:10px;
+      font-size:1.08rem;
+    }
+
+    .feature p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:22px;
+    }
+
+    .step{
+      position:relative;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:28px 24px;
+    }
+
+    .step-number{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    .step h3{
+      margin-bottom:10px;
+    }
+
+    .step p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .screenshots{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .shot{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:26px;
+      padding:16px;
+    }
+
+    .shot-screen{
+      height:360px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#1e3a8a,#0f172a);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .shot-screen h4{
+      font-size:1rem;
+    }
+
+    .shot-screen .placeholder{
+      flex:1;
+      border-radius:16px;
+      margin-top:14px;
+      background:rgba(255,255,255,.08);
+      display:grid;
+      place-items:center;
+      color:#dbeafe;
+      font-weight:600;
+    }
+
+    .faq{
+      max-width:860px;
+      margin:auto;
+      display:grid;
+      gap:16px;
+    }
+
+    details{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:18px 20px;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:600;
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    summary::-webkit-details-marker{
+      display:none;
+    }
+
+    details p{
+      color:var(--muted);
+      line-height:1.8;
+      padding-top:14px;
+    }
+
+    .cta{
+      background:linear-gradient(135deg,#16a34a,#15803d);
+      border-radius:32px;
+      padding:52px 36px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta::before,
+    .cta::after{
+      content:"";
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+
+    .cta::before{
+      top:-70px;
+      left:-70px;
+    }
+
+    .cta::after{
+      right:-70px;
+      bottom:-70px;
+    }
+
+    .cta h2{
+      position:relative;
+      z-index:1;
+      font-size:clamp(2rem,4vw,3rem);
+      margin-bottom:14px;
+    }
+
+    .cta p{
+      position:relative;
+      z-index:1;
+      max-width:620px;
+      margin:0 auto 28px;
+      line-height:1.8;
+      color:#ecfccb;
+    }
+
+    footer{
+      padding:40px 0 120px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:.92rem;
+    }
+
+    .footer-links{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .footer-links a{
+      color:#cbd5e1;
+      text-decoration:none;
+    }
+
+    .sticky-download{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      z-index:1100;
+      width:min(92%,560px);
+      background:rgba(10,15,30,.94);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:22px;
+      padding:12px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .sticky-copy{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .sticky-copy strong{
+      font-size:.98rem;
+    }
+
+    .sticky-copy span{
+      color:var(--muted);
+      font-size:.82rem;
+    }
+
+    .notice{
+      margin-top:18px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:.84rem;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    @media (max-width: 920px){
+      .hero-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:64px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .hero-actions .btn{
+        width:100%;
+      }
+    }
+
+    @media (max-width: 640px){
+      section{
+        padding:72px 0;
+      }
+
+      .cta{
+        padding:42px 24px;
+      }
+
+      .sticky-download{
+        width:calc(100% - 20px);
+        left:10px;
+        transform:none;
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .sticky-download .btn{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">🏏</div>
+          <span>Fantasy11 Pro</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <a class="btn btn-primary" href="https://yourdomain.com/downloads/fantasy11-pro-v1.apk">
+          📥 Download APK
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">
+            <span>🔥</span>
+            Cricket-only fantasy contests
+          </div>
+
+          <h1>Build Your Dream Cricket Team & Compete for Real Rewards</h1>
+
+          <p>
+            Join live fantasy cricket contests, create your perfect XI, track real-time
+            leaderboards, and enjoy a smooth mobile-first experience built for serious cricket fans.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://yourdomain.com/downloads/fantasy11-pro-v1.apk">
+              🚀 Download for Android
+            </a>
+
+            <a class="btn btn-secondary" href="#how">
+              ▶ How It Works
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>₹10+</strong>
+              <span>Entry contests</span>
+            </div>
+
+            <div class="stat">
+              <strong>Live</strong>
+              <span>Score updates</span>
+            </div>
+
+            <div class="stat">
+              <strong>Fast</strong>
+              <span>Withdrawals</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+
+            <div class="phone-screen">
+
+              <div class="screen-header">
+                <span>Fantasy11 Pro</span>
+                <span>₹2,450</span>
+              </div>
+
+              <div class="match-card">
+
+                <div class="live">
+                  <span class="dot"></span>
+                  LIVE NOW
+                </div>
+
+                <div class="teams">
+
+                  <div class="team">
+                    <div class="team-badge">CSK</div>
+                    <strong>Chennai</strong>
+                  </div>
+
+                  <div class="vs">VS</div>
+
+                  <div class="team">
+                    <div class="team-badge">MI</div>
+                    <strong>Mumbai</strong>
+                  </div>
+
+                </div>
+
+                <div class="prize">
+                  <span>🏆 Prize Pool</span>
+                  <strong>₹5,00,000</strong>
+                </div>
+
+              </div>
+
+              <div class="phone-footer">
+
+                <div class="mini-card">
+                  <strong>1,245</strong>
+                  Joined
+                </div>
+
+                <div class="mini-card">
+                  <strong>12</strong>
+                  Teams
+                </div>
+
+                <div class="mini-card">
+                  <strong>₹49</strong>
+                  Entry
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+
+        <h2 class="section-title">Everything You Need for Fantasy Cricket</h2>
+
+        <p class="section-subtitle">
+          A lightweight, fast, and secure fantasy cricket platform designed specifically for Android users.
+        </p>
+
+        <div class="features">
+
+          <div class="feature">
+            <div class="feature-icon">🏏</div>
+            <h3>Real Match Contests</h3>
+            <p>Create fantasy teams for IPL, TNPL, and international cricket matches with live updates.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Live Leaderboards</h3>
+            <p>Watch your rank change ball-by-ball with real-time fantasy point calculations.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure Wallet</h3>
+            <p>Track deposits, winnings, contest entries, and withdrawal history from one place.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">📲</div>
+            <h3>APK Installation</h3>
+            <p>Download directly from our website and get the latest version instantly without waiting for store approvals.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+
+        <h2 class="section-title">How It Works</h2>
+
+        <p class="section-subtitle">
+          Start playing fantasy cricket in four simple steps.
+        </p>
+
+        <div class="steps">
+
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Download the APK</h3>
+            <p>Install the Android app directly from our secure website in under a minute.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Create Your XI</h3>
+            <p>Pick 11 players within the credit limit and choose your captain and vice-captain.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Join a Contest</h3>
+            <p>Enter public or private contests with different entry fees and prize pools.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Win & Withdraw</h3>
+            <p>Earn fantasy points from real player performances and request withdrawals from your wallet.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="container">
+
+        <h2 class="section-title">App Screenshots</h2>
+
+        <p class="section-subtitle">
+          Replace these placeholders with actual screenshots from your React Native app when ready.
+        </p>
+
+        <div class="screenshots">
+
+          <div class="shot">
+            <div class="shot-screen">
+              <h4>Home</h4>
+              <div class="placeholder">Upcoming Matches</div>
+            </div>
+          </div>
+
+          <div class="shot">
+            <div class="shot-screen">
+              <h4>Create Team</h4>
+              <div class="placeholder">Player Selection</div>
+            </div>
+          </div>
+
+          <div class="shot">
+            <div class="shot-screen">
+              <h4>Leaderboard</h4>
+              <div class="placeholder">Live Rankings</div>
+            </div>
+          </div>
+
+          <div class="shot">
+            <div class="shot-screen">
+              <h4>Wallet</h4>
+              <div class="placeholder">Balance & Withdraw</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <p class="section-subtitle">
+          Common questions about installing the app, joining contests, and withdrawals.
+        </p>
+
+        <div class="faq">
+
+          <details>
+            <summary>Is the app available on the Play Store? <span>+</span></summary>
+            <p>No. Fantasy11 Pro is distributed directly through our official website as an Android APK.</p>
+          </details>
+
+          <details>
+            <summary>How do I install the APK? <span>+</span></summary>
+            <p>Download the APK, open the file, allow "Install unknown apps" for your browser if prompted, and complete the installation.</p>
+          </details>
+
+          <details>
+            <summary>When can I withdraw my winnings? <span>+</span></summary>
+            <p>Withdrawals can be requested after your KYC is approved and your contest winnings are credited to the wallet.</p>
+          </details>
+
+          <details>
+            <summary>Which cricket matches are supported? <span>+</span></summary>
+            <p>You can add IPL, TNPL, international T20, ODI, and Test matches from the admin dashboard.</p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="cta">
+
+          <h2>Ready to Build Your Winning XI?</h2>
+
+          <p>
+            Download the latest Android APK and start creating fantasy cricket teams today.
+            Fast installation, live contests, secure wallet tracking, and instant leaderboard updates.
+          </p>
+
+          <a class="btn btn-primary" href="https://yourdomain.com/downloads/fantasy11-pro-v1.apk">
+            📥 Download APK v1.0.0
+          </a>
+
+        </div>
+
+        <p class="notice">
+          18+ only • Please play responsibly • Fantasy sports may be restricted in certain jurisdictions.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-links">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Responsible Gaming</a>
+        <a href="mailto:support@yourdomain.com">Contact</a>
+      </div>
+
+      <p>© 2026 Fantasy11 Pro. All rights reserved.</p>
+
+    </div>
+  </footer>
+
+  <div class="sticky-download">
+
+    <div class="sticky-copy">
+      <strong>Fantasy11 Pro v1.0.0</strong>
+      <span>Android APK • Fast install • Live fantasy cricket</span>
+    </div>
+
+    <a class="btn btn-primary" href="https://yourdomain.com/downloads/fantasy11-pro-v1.apk">
+      ⬇ Download APK
+    </a>
+
+  </div>
+
+</body>
+</html>
